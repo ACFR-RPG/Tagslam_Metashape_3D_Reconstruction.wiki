@@ -1,6 +1,6 @@
 The video input device used here is the stereo camera ZED-2i. 
 
-![ZED_2i Camera](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/calibration_result.png)
+![ZED_2i Camera](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/zed_2i.png)
 
 During the process of remapping and using Tagslam, only images from a single camera (right camera) of the ZED-2i will temporarily be used for detection and modeling.
 
