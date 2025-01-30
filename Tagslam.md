@@ -5,10 +5,13 @@ TagSLAM is a ROS-based package for simultaneous multi-camera localization and ma
 ### Workflow Overview
 After obtaining a rosbag containing image frames, the Sync_and_detect node is first used to detect AprilTags in all the images within the rosbag. The detected tag images and tag information are saved into another rosbag.
 
+![Sync_and_Detect Result](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/sync_tag_result.png)
+
 In the detection phase, different detection methods can be configured, with the commonly used ones being "MIT" and "Umich." The Umich algorithm excels in detecting tags at small angles, but after expanding the tag count to 30 and performing tests, the MIT method demonstrated better performance in this project.
 
 After loading the rosbag containing the detection results, the Tagslam node is used to perform SLAM calculations, and the results can be observed using the Rviz visualization window. Additionally, by subscribing to the body_rig path rostopic output, the camera's path can be saved to a TXT file for further use.
 
+![Rviz 3D view](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/rviz_result.png)
 
 ### Configuration and Key parameters
 The detection process involves fine-tuning and parameter adjustments. Key configuration files include:
