@@ -1,5 +1,6 @@
-Welcome to the Tagslam_Metashape_3D_Reconstruction wiki!
-Please view the project wiki in following orders:
+Welcome to the Tagslam_Metashape_3D_Reconstruction Wiki!
+
+Please follow the order below to view the project wiki:
 
 [Video_Input](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/wiki/Video-Input)
 
