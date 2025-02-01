@@ -1,7 +1,9 @@
 ## Number of Photos for Reconstruction
 During the tagslam processing, the ZED-ros-wrapper sends messages to the rostopic at a rate of 15 frames per second, while the ZED-2i camera itself captures images at 30 frames per second. In the entire video, more than 5,700 photos were available for use in Metashape modeling. However, importing all frames at once not only requires a lot of computational power but also does not result in higher-quality modeling.
 
-After several attempts, we concluded that 400 photos is an optimal number—enough to obtain a sufficient number of frames while maintaining the modeling quality at an acceptable level.
+After several attempts, we concluded that 400 photos is an optimal number—enough to obtain a sufficient number of frames while maintaining the modeling quality at an acceptable level. The following picture shows the camera path of 400 images.
+
+![camera_path](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/camera_path_metashape.png)
 
 For selecting frames, we used a Python script to match the frame numbers from the tagslam processing results with the photos exported by the ZED-2i. This was made possible by the fact that the tagslam output also includes the exact timestamp of each frame.
 
@@ -15,14 +17,19 @@ When combining the reference with the aerial triangulation method, Metashape adj
 
 After a series of tests, we found that the best results were achieved when the location precision of the reference was set to 0.1m and the pose precision was set to 5 degrees. The results will be shown below.
 
-The following images shows the modeling performance without the introduction of the reference from tagslam.
+The following images shows the overall view of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
 
-![over_notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png)
-![down_notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png)
+<p float="left">
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png" width="600"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png" width="600"/>
+</p>
 
-The following images shows the modeling performance after introducing the reference from tagslam.
-![over_op0.1](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png)
-![down_op0.1](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png)
+The following images shows the downward part performance of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
+
+<p float="left">
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png" width="600"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png" width="600"/>
+</p>
 
 It can be observed that, in the lower part of the model, the introduction of the reference from tagslam significantly reduced the gaps in the pipe model, showing a remarkable improvement.
 
