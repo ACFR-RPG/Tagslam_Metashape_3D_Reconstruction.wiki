@@ -40,3 +40,6 @@ For different optimizations mentioned above:
 Adjusting max_num_incremental_opt balances precision and performance. Lower values trigger full optimizations more frequently, suitable for high-accuracy scenarios. Higher values reduce the frequency of full optimizations, better suited for real-time scenarios.
 
 Due to lighting conditions and the absence of stabilization, the quality of the captured video was limited. In some cases, certain max_num_incremental_opt values resulted in the camera's position failing to converge. After multiple trials with values ranging from 10 to 65, successful results were obtained with max_num_incremental_opt set to 55. Converting the path file into readable csv file for Metashape, tagslam result could be used in Metashape software for 3d-reconstruction.
+
+The gif below shows how the camera path looks like in Matlab plot3.
+![matlab camerapath](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/camera_trajectory.gif)
