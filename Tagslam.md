@@ -43,3 +43,22 @@ Due to lighting conditions and the absence of stabilization, the quality of the 
 
 The gif below shows how the camera path looks like in Matlab plot3.
 ![matlab camerapath](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/camera_trajectory.gif)
+
+
+The green rectangular block in the middle represents the re-modeled pipe frame, while the surrounding area shows the trajectory of the camera. The camera's path has been specially designed.
+
+### Structure with Apriltags
+In the tagslam algorithm, the following two factors significantly affect the setup of Apriltags:
+
+1. When tagslam estimates the camera's position, if only one tag is visible, the localization quality will be very poor. If the tag is far from the camera, the estimated position of the camera will be highly unstable. 
+
+2. When the tagslam algorithm encounters a new tag, it estimates the pose of the new tag based on the positions of other known tags in the same frame. In this case, if no known tags are present in the frame when the new tag is detected by the Apriltag algorithm, the new tag will not be assigned a pose, leading to detection failure. To address this, more tags need to be placed on the structure. Even without measuring their poses, these additional tags can still be beneficial.
+
+Finally, more than 30 tags were placed on the structure. By approximating the structure as a rectangular prism, more than six tags were placed on each of its front, back, left, and right sides. Additionally, eight tags were placed in the hollow top-down view structure.
+
+The camera shooting strategy for this structure was also optimized. We abandoned the idea of controlling the camera to move in a circular path around the structure because this old method often led to two unfavorable situations during turns:
+
+* "Apriltag Swap Warning": This often occurred when the relative angle between the Apriltag and the camera was around 45 degrees. The algorithm would consider the Apriltag at risk of flipping, causing it to fail to fit properly. 
+* Due to detection issues, old tags and new tags might not appear in the same frame, preventing the new tags from obtaining a pose.
+
+Finally, the updated approach treated the structure's top as face A, and the front, back, left, and right sides as faces B, C, D, and E, respectively. The camera followed an A-B-A-C-A-D-A-E shooting sequence. After getting position and pose of all the tags, camera would be controlled to move in a circular path around the structure to complete the photo dataset from each perspective. During repeated observations, we noticed that tags on face A were detected best due to lighting conditions. Therefore, we used tags on face A as a reference as much as possible. To further improve detection, we reduced the camera's movement speed when transitioning from face A to other faces, ensuring smoother movement.
