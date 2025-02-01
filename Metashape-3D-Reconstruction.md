@@ -17,7 +17,12 @@ After a series of tests, we found that the best results were achieved when the l
 
 The following images shows the modeling performance without the introduction of the reference from tagslam.
 
-The next images shows the modeling performance after introducing the reference from tagslam.
+![over_notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png)
+![down_notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png)
+
+The following images shows the modeling performance after introducing the reference from tagslam.
+![over_op0.1](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png)
+![down_op0.1](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png)
 
 It can be observed that, in the lower part of the model, the introduction of the reference from tagslam significantly reduced the gaps in the pipe model, showing a remarkable improvement.
 
@@ -42,6 +47,8 @@ $$
 
 Where $q_1$ and $q_2$ are two quaternions, representing the true and estimated poses, respectively.
 Pose error distribution is usually different from position error. Pose errors are typically calculated using quaternion differences or rotation matrix differences. Quaternions provide a more stable and gimbal lock-free method. Quaternion error represents a distance on a sphere, which is more intuitive than simply calculating the histogram of three Euler angles. Below are the results.
+
+![matlaberror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/matlaberror.png)
 
 
 
