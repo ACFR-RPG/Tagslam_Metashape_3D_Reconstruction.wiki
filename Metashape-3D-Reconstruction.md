@@ -57,9 +57,19 @@ Pose error distribution is usually different from position error. Pose errors ar
 
 ![matlaberror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/matlaberror.png)
 
+## Scale bar and measure.
 
+In the subsequent processing, to further correct the size of the generated model and obtain an absolute depth map, a scale bar needs to be set to guide the model to the absolute scale. First, markers will be added to the original images, and a scale bar will be created between pairs of markers to input the absolute dimensions. In this project, the AprilTag pasted on the pipe frame has a known size of 7 cm, so markers can be directly created around the AprilTag.
+![picture_marker](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/picture_point.png)
 
+The markers and AprilTags created in different images will be reflected in the model. In the model, we can further check whether the established markers and scale bars are correct.
+![model_scarebar](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/model_scalebar.png)
 
+At the same time, the error of the scale bar can be observed in the options.
+![scale_error](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/scalebar_error.png)
+After establishing enough scale bars, the error has decreased to an acceptable scale. At this point, the measure tool can be used to measure the AprilTags that do not have markers and scale bars. It can measure the perimeter, which is exactly the correct 28 cm, indicating that the overall absolute scale estimation is very successful.
+
+![measure](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/measure.png)
 
 
 
