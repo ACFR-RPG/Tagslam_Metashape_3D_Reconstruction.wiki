@@ -20,15 +20,15 @@ After a series of tests, we found that the best results were achieved when the l
 The following images shows the overall view of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
 
 <p float="left">
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png" width="500"/>
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png" width="500"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png" width="350"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png" width="350"/>
 </p>
 
 The following images shows the downward part performance of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
 
 <p float="left">
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png" width="500"/>
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png" width="500"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png" width="350"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png" width="350"/>
 </p>
 
 It can be observed that, in the lower part of the model, the introduction of the reference from tagslam significantly reduced the gaps in the pipe model, showing a remarkable improvement.
