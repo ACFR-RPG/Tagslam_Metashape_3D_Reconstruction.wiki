@@ -32,13 +32,11 @@ Additional key parameters include:
 * minimum view angle: This variable excludes tags with very small relative angles to the camera.
 * max_num_incremental_opt: Controls the number of incremental optimizations allowed before performing a full graph optimization.
 
-### Incremental and Full Graph Optimization
-Incremental Optimization: Efficiently adjusts only the affected parts of the graph when new data is added, without re-optimizing the entire graph.
-Full Optimization: Performs a comprehensive global optimization of the entire graph to ensure consistency and accuracy.
+For different optimizations mentioned above:
+ 
+* Incremental Optimization: Efficiently adjusts only the affected parts of the graph when new data is added, without re-optimizing the entire graph.
+* Full Optimization: Performs a comprehensive global optimization of the entire graph to ensure consistency and accuracy.
 
-Adjusting max_num_incremental_opt balances precision and performance:
-
-Lower values trigger full optimizations more frequently, suitable for high-accuracy scenarios.
-Higher values reduce the frequency of full optimizations, better suited for real-time scenarios.
+Adjusting max_num_incremental_opt balances precision and performance. Lower values trigger full optimizations more frequently, suitable for high-accuracy scenarios. Higher values reduce the frequency of full optimizations, better suited for real-time scenarios.
 
 Due to lighting conditions and the absence of stabilization, the quality of the captured video was limited. In some cases, certain max_num_incremental_opt values resulted in the camera's position failing to converge. After multiple trials with values ranging from 10 to 65, successful results were obtained with max_num_incremental_opt set to 55. Converting the path file into readable csv file for Metashape, tagslam result could be used in Metashape software for 3d-reconstruction.
