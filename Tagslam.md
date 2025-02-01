@@ -47,7 +47,7 @@ The gif below shows how the camera path looks like in Matlab plot3.
 
 The green rectangular block in the middle represents the re-modeled pipe frame, while the surrounding area shows the trajectory of the camera. The camera's path has been specially designed.
 
-### Structure with Apriltags
+### Tags on Pipe Frame and Camera Path
 In the tagslam algorithm, the following two factors significantly affect the setup of Apriltags:
 
 1. When tagslam estimates the camera's position, if only one tag is visible, the localization quality will be very poor. If the tag is far from the camera, the estimated position of the camera will be highly unstable. 
