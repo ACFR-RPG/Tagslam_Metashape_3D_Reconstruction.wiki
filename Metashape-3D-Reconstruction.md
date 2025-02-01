@@ -1,0 +1,51 @@
+## Number of Photos for Reconstruction
+During the tagslam processing, the ZED-ros-wrapper sends messages to the rostopic at a rate of 15 frames per second, while the ZED-2i camera itself captures images at 30 frames per second. In the entire video, more than 5,700 photos were available for use in Metashape modeling. However, importing all frames at once not only requires a lot of computational power but also does not result in higher-quality modeling.
+
+After several attempts, we concluded that 400 photos is an optimal number—enough to obtain a sufficient number of frames while maintaining the modeling quality at an acceptable level.
+
+For selecting frames, we used a Python script to match the frame numbers from the tagslam processing results with the photos exported by the ZED-2i. This was made possible by the fact that the tagslam output also includes the exact timestamp of each frame.
+
+
+## 3D Reconstruction
+After importing the images, we removed all photos with a quality score lower than 0.75 as measured by Metashape. Before aligning the photos, we imported the camera poses from the tagslam output.
+
+Upon receiving the camera pose as a reference, Metashape combines this reference with its own aerial triangulation method to output the estimated position and pose, which is then applied during photo alignment.
+
+When combining the reference with the aerial triangulation method, Metashape adjusts the weights given to both by tuning the precision of the reference.
+
+After a series of tests, we found that the best results were achieved when the location precision of the reference was set to 0.1m and the pose precision was set to 5 degrees. The results will be shown below.
+
+The following images shows the modeling performance without the introduction of the reference from tagslam.
+
+The next images shows the modeling performance after introducing the reference from tagslam.
+
+It can be observed that, in the lower part of the model, the introduction of the reference from tagslam significantly reduced the gaps in the pipe model, showing a remarkable improvement.
+
+
+## Error Calculation
+After processing, Metashape can output the estimated location and pose, which are processed using the aerial triangulation method. We compared these with the initial tagslam input and plotted histograms to display the frequency distribution of the errors.
+
+For location, the position error can be quantified using the Euclidean distance, as follows:
+
+$$
+\text{Error} = \sqrt{(X_{\text{est}} - X_{\text{tag}})^2 + (Y_{\text{est}} - Y_{\text{tag}})^2 + (Z_{\text{est}} - Z_{\text{tag}})^2}
+$$
+
+Within which, 'est' means estimated location, while 'tag' means location from tagslam.
+
+For pose, pose error describes the orientation (or rotation) error of an object. Typically, pose can be represented using Euler angles or quaternions. Here, we calculate the error using the Euclidean distance between quaternions.
+The Euclidean distance of quaternion errors is given by:
+
+$$
+Error_{quat}= \left\|\left\| q_1-q_2\right\|\right\|_2
+$$
+
+Where $q_1$ and $q_2$ are two quaternions, representing the true and estimated poses, respectively.
+Pose error distribution is usually different from position error. Pose errors are typically calculated using quaternion differences or rotation matrix differences. Quaternions provide a more stable and gimbal lock-free method. Quaternion error represents a distance on a sphere, which is more intuitive than simply calculating the histogram of three Euler angles. Below are the results.
+
+
+
+
+
+
+
