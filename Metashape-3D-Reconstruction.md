@@ -20,15 +20,15 @@ After a series of tests, we found that the best results were achieved when the l
 The following images shows the overall view of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
 
 <p float="left">
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png" width="600"/>
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png" width="600"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_notag400.png" width="500"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/overview_op0.1.png" width="500"/>
 </p>
 
 The following images shows the downward part performance of the reconstruction models made by metashape. The left side model didn't import the tagslam reference, the right side set reference accuracy as 0.1 meter and 5 degrees.
 
 <p float="left">
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png" width="600"/>
-  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png" width="600"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_notag.png" width="500"/>
+  <img src="https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/down_op0.1.png" width="500"/>
 </p>
 
 It can be observed that, in the lower part of the model, the introduction of the reference from tagslam significantly reduced the gaps in the pipe model, showing a remarkable improvement.
@@ -67,6 +67,7 @@ The markers and AprilTags created in different images will be reflected in the m
 
 At the same time, the error of the scale bar can be observed in the options.
 ![scale_error](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/scalebar_error.png)
+
 After establishing enough scale bars, the error has decreased to an acceptable scale. At this point, the measure tool can be used to measure the AprilTags that do not have markers and scale bars. It can measure the perimeter, which is exactly the correct 28 cm, indicating that the overall absolute scale estimation is very successful.
 
 ![measure](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/measure.png)
