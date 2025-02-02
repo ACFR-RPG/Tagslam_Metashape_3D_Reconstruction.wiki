@@ -43,19 +43,25 @@ $$
 \text{Error} = \sqrt{(X_{\text{est}} - X_{\text{tag}})^2 + (Y_{\text{est}} - Y_{\text{tag}})^2 + (Z_{\text{est}} - Z_{\text{tag}})^2}
 $$
 
-Within which, 'est' means estimated location, while 'tag' means location from tagslam.
+Within which, 'est' means estimated location, while 'tag' means location from tagslam. The following figure shows the path comparison between the estimated location from Metashape and the location directly obtained from TagSLAM.
 
-For pose, pose error describes the orientation (or rotation) error of an object. Typically, pose can be represented using Euler angles or quaternions. Here, we calculate the error using the Euclidean distance between quaternions.
-The Euclidean distance of quaternion errors is given by:
+![error_path](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0202/Error_path.png)
 
-$$
-Error_{quat}= \left\|\left\| q_1-q_2\right\|\right\|_2
-$$
+The following figure presents the error frequency distribution between the estimated location and the location directly obtained from TagSLAM.
 
-Where $q_1$ and $q_2$ are two quaternions, representing the true and estimated poses, respectively.
-Pose error distribution is usually different from position error. Pose errors are typically calculated using quaternion differences or rotation matrix differences. Quaternions provide a more stable and gimbal lock-free method. Quaternion error represents a distance on a sphere, which is more intuitive than simply calculating the histogram of three Euler angles. Below are the results.
+![errorbar_path](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0202/path_errorbar.png)
 
-![matlaberror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/matlaberror.png)
+It can be observed that the average error in the estimated camera location is approximately 1.5 meters. Therefore, the data obtained from TagSLAM is not entirely accurate and can only be used as a reference. In contrast, Metashape optimizes the alignment further after receiving reference data.
+
+The data obtained from TagSLAM consists of two parts: location and pose. The camera pose is typically described using Euler angles (yaw, pitch, and roll). The following figure shows the pose comparison between the estimated pose from Metashape and the pose directly obtained from TagSLAM.
+
+![eulerpath](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0202/Euler_path.png)
+
+The following figure presents the error frequency distribution between the estimated pose and the pose directly obtained from TagSLAM.
+
+![eulererror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0202/Euler_errorbar.png)
+
+It can be observed that in terms of Euler angle errors, roll is the most accurate, followed by pitch, while yaw has the lowest accuracy.
 
 ## Scale bar and measure.
 
