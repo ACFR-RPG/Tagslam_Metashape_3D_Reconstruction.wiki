@@ -7,3 +7,5 @@ Please follow the order below to view the project wiki:
 [TagSlam](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/wiki/Tagslam)
 
 [Metashape Reconstruction](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/wiki/Metashape-3D-Reconstruction)
+
+[Blender and Depth Map](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/wiki/Blender-and-Depth-Map)
