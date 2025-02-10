@@ -8,12 +8,21 @@ Below, we discuss the results separately.
 ## Underwater Image Capture and 3D Reconstruction
 Firstly, for the videos captured underwater, we performed 3D reconstruction using the same process described in the "MetaShape 3D Reconstruction" section. We compared the modeling results with and without incorporating TagSLAM, with the respective modeling accuracies shown below.
 
-(Two images here)
+![notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/meta_notag.png)
+
+Metashape Model Without Tagslam Result
+
+![withtag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/meta_withtag.png)
+
+Metashape Model With Tagslam Result
 
 According to our analysis, introducing TagSLAM did not significantly improve the modeling accuracy compared to the results without TagSLAM.
 
 Additionally, we analyzed the modeling results obtained from TagSLAM and compared them with the results from Metashape, which were further refined using aerial triangulation. The comparison is visualized below.
 
+![path](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/underwater_path.png)
+
+![patherror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/underwater_patherror.png)
 
 From the observations, we note the following phenomena:
 
@@ -23,10 +32,17 @@ From the observations, we note the following phenomena:
 
 3. Regarding camera pose errors, the Yaw and Roll errors are concentrated around ±180 degrees, while the Pitch error is close to 0 degrees. This is a recognizable error pattern in Euler angles: a rotation of [180, 0, 180] degrees is mathematically equivalent to [0, 180, 0], which means the model appears to be flipped head-to-tail but still maintains the correct overall orientation. This aligns with the fact that the camera had minimal variation in its shooting angle during capture, lacking significant distinguishing features. Therefore, it can be inferred that Metashape reconstructed the entire model at a position opposite to the original camera pose (i.e., behind the camera).
 
+![Euler](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/underwater_euler.png)
+
+![eulererror](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/underwater_eulererror.png)
 
 ## Above-Water Image Capture and 3D Reconstruction
 Secondly, for the videos captured above water, we followed the same 3D reconstruction process described in the "MetaShape 3D Reconstruction" section and conducted modeling with and without incorporating TagSLAM results.
 
 For the modeling without TagSLAM, the resulting model is of the highest quality among all previous reconstructions, with exceptionally smooth structures in the pipe frame.
 
-However, after importing the TagSLAM data, a large number of images became misaligned, preventing further processing.
+![notag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/meta_above_notag.png)
+
+However, after importing the TagSLAM data, a large number of images became misaligned, making further modelling have bad quality.
+
+![withtag](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/meta_above_withtag.png)
