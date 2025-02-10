@@ -1,6 +1,9 @@
 ## Underwater Environment Simulation and 3D Reconstruction
 In this project, we simulated an underwater environment using a laboratory water tank and placed the pipe frame underwater as well. A binocular camera mounted on a small underwater imaging device in the laboratory was used to capture the underwater environment.
 
+
+![camera](https://github.com/ACFR-RPG/Tagslam_Metashape_3D_Reconstruction/blob/main/Wikipic/0209/underwater_camera.jpg)
+
 During the underwater image capture, we applied TagSLAM to estimate the camera poses of the captured images. Meanwhile, we also used Metashape to model the pipe frame in the underwater environment.
 
 Below, we discuss the results separately.
